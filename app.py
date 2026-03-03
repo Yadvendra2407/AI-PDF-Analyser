@@ -10,7 +10,17 @@ from scripts.document_loader import load_document
 import streamlit as st
 
 # Create a Streamlit app
-st.title("AI-Powered Document Q&A")
+st.title("Our AI Project 5th Sem")
+
+# Ensure API key is configured before proceeding
+if not OPENAI_KEY or OPENAI_KEY.startswith("sk-your-"):
+    st.error(
+        "OpenAI API key is not configured. Set OPENAI_API_KEY in your environment or in a local .env file."
+    )
+    st.info(
+        "Tip: create a .env file with OPENAI_API_KEY=sk-... or export it in your shell before running the app."
+    )
+    st.stop()
 
 # Load document to streamlit
 uploaded_file = st.file_uploader("Upload a PDF file", type="pdf")

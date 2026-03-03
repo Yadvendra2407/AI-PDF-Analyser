@@ -6,8 +6,15 @@ dist/
 wheels/
 *.egg-info
 
+# macOS
+.DS_Store
+
 # Virtual environments
 .venv
 secret.py
 ../docs/resume.pdf
+
+# Local secrets (do not commit)
+scripts/secret.py
+.env
 
